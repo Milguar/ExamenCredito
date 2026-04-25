@@ -1,0 +1,72 @@
+@model ExamenCredito.Web.Models.SolicitudCredito
+
+@{
+    ViewData["Title"] = "Nueva Solicitud de Crédito";
+}
+
+<h1>Nueva Solicitud de Crédito</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="mb-3">
+                <label class="form-label">Ingresos Mensuales</label>
+                <input class="form-control" value="@ViewBag.IngresosMensuales?.ToString("C")" readonly />
+                <div class="form-text">Sus ingresos mensuales registrados</div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Monto Máximo Permitido</label>
+                <input class="form-control" value="@ViewBag.MontoMaximo?.ToString("C")" readonly />
+                <div class="form-text">Monto máximo: 10 veces sus ingresos mensuales</div>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="MontoSolicitado" class="form-label"></label>
+                <input asp-for="MontoSolicitado" class="form-control" type="number" step="0.01" min="0.01" placeholder="Ingrese el monto solicitado" />
+                <span asp-validation-for="MontoSolicitado" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+                <a asp-action="MisSolicitudes" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0">Información Importante</h5>
+    </div>
+    <div class="card-body">
+        <ul>
+            <li>Solo puede tener <strong>1 solicitud pendiente</strong> a la vez.</li>
+            <li>El monto máximo permitido es <strong>10 veces</strong> sus ingresos mensuales.</li>
+            <li>Una vez enviada, deberá esperar la evaluación.</li>
+        </ul>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

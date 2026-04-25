@@ -1,0 +1,106 @@
+@model IEnumerable<ExamenCredito.Web.Models.SolicitudCredito>
+
+@{
+    ViewData["Title"] = "Todas las Solicitudes";
+}
+
+<h1>Todas las Solicitudes de Crédito</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Filtros -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Filtros de Búsqueda</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label">Estado</label>
+                <select name="estado" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="Pendiente" selected="@(ViewData["Estado"]?.ToString() == "Pendiente")">Pendiente</option>
+                    <option value="Aprobado" selected="@(ViewData["Estado"]?.ToString() == "Aprobado")">Aprobado</option>
+                    <option value="Rechazado" selected="@(ViewData["Estado"]?.ToString() == "Rechazado")">Rechazado</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Fecha Desde</label>
+                <input name="fechaDesde" type="date" class="form-control" value="@ViewData["FechaDesde"]" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Fecha Hasta</label>
+                <input name="fechaHasta" type="date" class="form-control" value="@ViewData["FechaHasta"]" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Monto Mín.</label>
+                <input name="montoMin" type="number" step="0.01" class="form-control" value="@ViewData["MontoMin"]" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Monto Máx.</label>
+                <input name="montoMax" type="number" step="0.01" class="form-control" value="@ViewData["MontoMax"]" />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <div class="btn-group" role="group">
+                    <button type="submit" class="btn btn-primary">Filtrar</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Cliente</th>
+            <th>DNI</th>
+            <th>@Html.DisplayNameFor(model => model.MontoSolicitado)</th>
+            <th>@Html.DisplayNameFor(model => model.FechaSolicitud)</th>
+            <th>@Html.DisplayNameFor(model => model.Estado)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Cliente?.Nombres @item.Cliente?.Apellidos</td>
+                <td>@item.Cliente?.Dni</td>
+                <td>@item.MontoSolicitado.ToString("C")</td>
+                <td>@item.FechaSolicitud.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    @switch (item.Estado)
+                    {
+                        case ExamenCredito.Web.Models.EstadoSolicitud.Pendiente:
+                            <span class="badge bg-warning text-dark">Pendiente</span>
+                            break;
+                        case ExamenCredito.Web.Models.EstadoSolicitud.Aprobado:
+                            <span class="badge bg-success">Aprobado</span>
+                            break;
+                        case ExamenCredito.Web.Models.EstadoSolicitud.Rechazado:
+                            <span class="badge bg-danger">Rechazado</span>
+                            break;
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Detalles</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Editar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No hay solicitudes que coincidan con los filtros.
+    </div>
+}

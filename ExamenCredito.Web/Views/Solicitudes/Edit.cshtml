@@ -1,0 +1,78 @@
+@model ExamenCredito.Web.Models.SolicitudCredito
+
+@{
+    ViewData["Title"] = "Editar Solicitud";
+}
+
+<h1>Editar Solicitud</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ClienteId" />
+            <input type="hidden" asp-for="MontoSolicitado" />
+            <input type="hidden" asp-for="FechaSolicitud" />
+            
+            <div class="mb-3">
+                <label class="form-label">Cliente</label>
+                <input class="form-control" value="@Model.Cliente?.Nombres @Model.Cliente?.Apellidos" readonly />
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Monto Solicitado</label>
+                <input class="form-control" value="@Model.MontoSolicitado.ToString("C")" readonly />
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Fecha de Solicitud</label>
+                <input class="form-control" value="@Model.FechaSolicitud.ToString("dd/MM/yyyy HH:mm")" readonly />
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" class="form-select">
+                    <option value="@ExamenCredito.Web.Models.EstadoSolicitud.Pendiente" 
+                            selected="@Model.Estado == ExamenCredito.Web.Models.EstadoSolicitud.Pendiente">
+                        Pendiente
+                    </option>
+                    <option value="@ExamenCredito.Web.Models.EstadoSolicitud.Aprobado"
+                            selected="@Model.Estado == ExamenCredito.Web.Models.EstadoSolicitud.Aprobado">
+                        Aprobado
+                    </option>
+                    <option value="@ExamenCredito.Web.Models.EstadoSolicitud.Rechazado"
+                            selected="@Model.Estado == ExamenCredito.Web.Models.EstadoSolicitud.Rechazado">
+                        Rechazado
+                    </option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="MotivoRechazo" class="form-label"></label>
+                <textarea asp-for="MotivoRechazo" class="form-control" rows="3" 
+                          placeholder="Ingrese el motivo si la solicitud es rechazada"></textarea>
+                <span asp-validation-for="MotivoRechazo" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

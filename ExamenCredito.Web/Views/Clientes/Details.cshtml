@@ -1,0 +1,41 @@
+@model ExamenCredito.Web.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalles del Cliente";
+}
+
+<h1>Detalles del Cliente</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombres)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombres)</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Apellidos)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Apellidos)</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Dni)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Dni)</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IngresosMensuales)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.IngresosMensuales)</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Activo)</dt>
+        <dd class="col-sm-9">
+            @if (Model.Activo)
+            {
+                <span class="badge bg-success">Activo</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Inactivo</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>

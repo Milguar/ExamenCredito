@@ -1,0 +1,57 @@
+@model ExamenCredito.Web.Models.SolicitudCredito
+
+@{
+    ViewData["Title"] = "Eliminar Solicitud";
+}
+
+<h1>Eliminar Solicitud</h1>
+
+<div class="alert alert-warning">
+    <h4>¿Está seguro que desea eliminar esta solicitud?</h4>
+    <p>Esta acción no se puede deshacer.</p>
+</div>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">@Model.Cliente?.Nombres @Model.Cliente?.Apellidos</dd>
+        
+        <dt class="col-sm-3">DNI</dt>
+        <dd class="col-sm-9">@Model.Cliente?.Dni</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.MontoSolicitado)</dt>
+        <dd class="col-sm-9">@Model.MontoSolicitado.ToString("C")</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FechaSolicitud)</dt>
+        <dd class="col-sm-9">@Model.FechaSolicitud.ToString("dd/MM/yyyy HH:mm")</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Estado)</dt>
+        <dd class="col-sm-9">
+            @switch (Model.Estado)
+            {
+                case ExamenCredito.Web.Models.EstadoSolicitud.Pendiente:
+                    <span class="badge bg-warning text-dark">Pendiente</span>
+                    break;
+                case ExamenCredito.Web.Models.EstadoSolicitud.Aprobado:
+                    <span class="badge bg-success">Aprobado</span>
+                    break;
+                case ExamenCredito.Web.Models.EstadoSolicitud.Rechazado:
+                    <span class="badge bg-danger">Rechazado</span>
+                    break;
+            }
+        </dd>
+        
+        @if (!string.IsNullOrEmpty(Model.MotivoRechazo))
+        {
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.MotivoRechazo)</dt>
+            <dd class="col-sm-9">@Model.MotivoRechazo</dd>
+        }
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button> |
+    <a asp-action="MisSolicitudes" class="btn btn-secondary">Volver</a>
+</form>
