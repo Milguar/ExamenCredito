@@ -1,8 +1,57 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">💼 Sistema de Créditos</h1>
+        <p class="text-muted">Gestión de clientes y solicitudes de crédito</p>
+    </div>
+
+    <!-- CARDS -->
+    <div class="row justify-content-center">
+
+        <!-- CLIENTES -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h3>👤 Clientes</h3>
+                    <p class="text-muted">Gestiona los clientes registrados</p>
+
+                    <a class="btn btn-primary w-100"
+                       asp-controller="Clientes"
+                       asp-action="Index">
+                        Ir a Clientes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CREDITOS -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h3>💰 Créditos</h3>
+                    <p class="text-muted">Administra solicitudes de crédito</p>
+
+                    <a class="btn btn-success w-100"
+                       asp-controller="Solicitudes"
+                       asp-action="Index">
+                        Ir a Créditos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="text-center mt-5">
+        <div class="alert alert-info">
+            ✔ Sistema activo | ✔ Identity funcionando | ✔ Base de datos SQLite
+        </div>
+    </div>
+
 </div>
